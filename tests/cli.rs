@@ -72,7 +72,8 @@ fn version_command_reports_semver() {
     let out = env.run(&["version"]);
     assert!(out.status.success(), "stderr: {}", stderr(&out));
     let text = stdout(&out);
-    assert!(text.contains("netro 5.0.0"), "got: {text}");
+    let expected = format!("netro {}", env!("CARGO_PKG_VERSION"));
+    assert!(text.contains(&expected), "got: {text}");
     assert!(text.contains("target:"));
 }
 
@@ -85,7 +86,7 @@ fn version_json_has_no_ansi() {
     assert!(!raw.contains('\u{1b}'), "ANSI escapes found in JSON output");
     let value = json(&out);
     assert_eq!(value["name"], "netro");
-    assert_eq!(value["version"], "5.0.0");
+    assert_eq!(value["version"], env!("CARGO_PKG_VERSION"));
 }
 
 #[test]
