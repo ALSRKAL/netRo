@@ -33,7 +33,7 @@ jobs:
             target: x86_64-apple-darwin
             artifact: netro-macos-x64
             archive: tar.gz
-          - os: macos-14
+          - os: macos-15
             target: aarch64-apple-darwin
             artifact: netro-macos-arm64
             archive: tar.gz
