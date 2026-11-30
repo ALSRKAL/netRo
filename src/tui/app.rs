@@ -824,7 +824,7 @@ impl App {
                 let busy = self.tasks.active_count() > 0
                     || self.state.status_message.is_some()
                     || self.state.screen == Screen::Monitor;
-                if busy || self.state.tick % 4 == 0 {
+                if busy || self.state.tick.is_multiple_of(4) {
                     self.dirty = true;
                 }
             }

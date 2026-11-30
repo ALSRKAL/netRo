@@ -295,7 +295,7 @@ pub fn discover_with(
             break;
         }
         enrich_done += 1;
-        if enrich_done % 16 == 0 {
+        if enrich_done.is_multiple_of(16) {
             observer(DiscoveryProgress {
                 phase: "enrich",
                 probed: enrich_done,
