@@ -17,12 +17,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # musl, not glibc: a glibc build only runs on distributions at least
+          # as new as the runner (glibc 2.39), and the docs promise one static
+          # binary.
           - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
+            target: x86_64-unknown-linux-musl
             artifact: netro-linux-x64
             archive: tar.gz
           - os: ubuntu-24.04-arm
-            target: aarch64-unknown-linux-gnu
+            target: aarch64-unknown-linux-musl
             artifact: netro-linux-arm64
             archive: tar.gz
           - os: windows-latest
@@ -43,8 +46,15 @@ jobs:
         with:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
+      - name: Install musl tools
+        if: contains(matrix.target, 'musl')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
       - name: Build
         run: cargo build --release --all-features --target ${{ matrix.target }}
+        env:
+          # ring compiles C for the target; musl-gcc is the native musl compiler.
+          CC_x86_64_unknown_linux_musl: musl-gcc
+          CC_aarch64_unknown_linux_musl: musl-gcc
       - name: Package (unix)
         if: runner.os != 'Windows'
         shell: bash
@@ -55,6 +65,13 @@ jobs:
           chmod +x "dist/${{ matrix.artifact }}"
           "$BIN" version > dist/VERSION.txt
           tar -C dist -czf "${{ matrix.artifact }}.tar.gz" "${{ matrix.artifact }}" VERSION.txt
+      - name: Check the Linux binary is static
+        if: contains(matrix.target, 'musl')
+        shell: bash
+        run: |
+          file "dist/${{ matrix.artifact }}"
+          file "dist/${{ matrix.artifact }}" | grep -Eq 'static-pie linked|statically linked' \
+            || { echo "::error::${{ matrix.artifact }} is dynamically linked"; exit 1; }
       - name: Package (windows)
         if: runner.os == 'Windows'
         shell: pwsh
