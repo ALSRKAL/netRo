@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ALSRKAL/netRo/actions/workflows/ci.yml/badge.svg)](https://github.com/ALSRKAL/netRo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Rust 1.83+](https://img.shields.io/badge/rust-1.83%2B-orange.svg)](https://www.rust-lang.org/)
+[![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org/)
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%C2%B7%20Windows%20%C2%B7%20macOS-lightgrey.svg)](#supported-platforms)
 
 Cross-platform system, network, diagnostics, monitoring and security-audit CLI
@@ -101,7 +101,7 @@ Expand-Archive netro-windows-x64.exe.zip -DestinationPath .
 
 ### From source
 
-Requires a Rust toolchain (1.83+):
+Requires a Rust toolchain (1.88+):
 
 ```sh
 git clone https://github.com/ALSRKAL/netRo

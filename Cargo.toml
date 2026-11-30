@@ -2,7 +2,7 @@
 name = "netro"
 version = "5.0.0"
 edition = "2021"
-rust-version = "1.83"
+rust-version = "1.88"
 description = "Cross-platform system, network, diagnostics, monitoring and security-audit CLI"
 license = "MIT"
 repository = "https://github.com/ALSRKAL/netRo"
