@@ -167,7 +167,7 @@ Every command emits an envelope when `--json` is used:
 {
   "command": "doctor",
   "schema_version": 1,
-  "netro_version": "5.0.0",
+  "netro_version": "5.0.1",
   "generated_at_epoch": 1790000000,
   "data": { }
 }

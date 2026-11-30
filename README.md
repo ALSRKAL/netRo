@@ -10,7 +10,7 @@ for Linux, Windows and macOS. Every result comes from a real check; anything a
 platform cannot do is reported as `UNSUPPORTED`, `DEPENDENCY_MISSING` or
 `PERMISSION_DENIED` instead of being faked.
 
-> **Status:** 5.0.0 — Rust rewrite of the original Bash dashboard
+> **Status:** 5.0.1 — Rust rewrite of the original Bash dashboard
 > (`legacy/netRo.sh`). See [`docs/AUDIT.md`](docs/AUDIT.md) for what the old
 > script did and why it was replaced.
 
@@ -198,7 +198,7 @@ Example (abridged):
 {
   "command": "doctor",
   "schema_version": 1,
-  "netro_version": "5.0.0",
+  "netro_version": "5.0.1",
   "data": {
     "checks": [
       { "id": "system", "status": "PASS", "summary": "Linux (Ubuntu 24.04) ..." },
