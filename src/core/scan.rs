@@ -1007,4 +1007,4 @@ mod tests {
         assert_eq!(report.ports[0].state, PortState::Open);
         assert_eq!(report.ports[0].port, port);
     }
-            }
+}
